@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق جمعيتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary-green: #16a34a;
+--dark-green: #15803d;
+--light-green: #dcfce7;
+--bg-white: #ffffff;
+--bg-gray: #f8fafc;
+--text-dark: #1e293b;
+--text-muted: #64748b;
+--danger: #ef4444;
+--border-color: #e2e8f0;
+}
+
+{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Cairo', sans-serif;
+}
+
+body {
+background-color: var(--bg-gray);
+color: var(--text-dark);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+/* شاشة تسجيل الدخول */
+.auth-container {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+background: linear-gradient(135deg, var(--light-green) 0%, var(--bg-white) 100%);
+}
+
+.auth-card {
+background: var(--bg-white);
+padding: 40px 30px;
+border-radius: 20px;
+box-shadow: 0 10px 25px rgba(22, 163, 74, 0.1);
+width: 100%;
+max-width: 420px;
+border: 1px solid var(--border-color);
+text-align: center;
+}
+
+.logo-circle {
+width: 75px;
+height: 75px;
+background-color: var(--primary-green);
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 32px;
+font-weight: 800;
+margin: 0 auto 15px;
+box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+.auth-card h1 {
+color: var(--primary-green);
+font-size: 28px;
+margin-bottom: 5px;
+}
+
+.auth-card p {
+color: var(--text-muted);
+font-size: 14px;
+margin-bottom: 25px;
+}
+
+.form-group {
+text-align: right;
+margin-bottom: 18px;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 6px;
+font-weight: 600;
+font-size: 14px;
+color: var(--text-dark);
+}
+
+.form-control {
+width: 100%;
+padding: 12px 15px;
+border: 1.5px solid var(--border-color);
+border-radius: 12px;
+font-size: 15px;
+transition: all 0.3s ease;
+outline: none;
+background-color: var(--bg-white);
+}
+
+.form-control:focus {
+border-color: var(--primary-green);
+box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.btn {
+width: 100%;
+padding: 13px;
+background-color: var(--primary-green);
+color: white;
+border: none;
+border-radius: 12px;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+background-color: var(--dark-green);
+}
+
+.btn:active {
+transform: scale(0.98);
+}
+
+.toggle-auth {
+margin-top: 20px;
+font-size: 14px;
+color: var(--text-muted);
+}
+
+.toggle-auth span {
+color: var(--primary-green);
+font-weight: 700;
+cursor: pointer;
+text-decoration: underline;
+}
+
+/* واجهة التطبيق الرئيسية */
+.app-container {
+display: none;
+max-width: 920px;
+width: 100%;
+margin: 0 auto;
+padding: 20px;
+}
+
+.navbar {
+background: var(--bg-white);
+padding: 15px 25px;
+border-radius: 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+margin-bottom: 25px;
+border-right: 5px solid var(--primary-green);
+}
+
+.navbar-brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.navbar-brand h2 {
+color: var(--primary-green);
+font-size: 24px;
+}
+
+.user-info {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.user-email {
+font-size: 13px;
+color: var(--text-muted);
+background: var(--bg-gray);
+padding: 6px 12px;
+border-radius: 20px;
+}
+
+.btn-logout {
+background: #fee2e2;
+color: var(--danger);
+border: none;
+padding: 8px 15px;
+border-radius: 10px;
+font-weight: 700;
+cursor: pointer;
+font-size: 13px;
+transition: 0.2s;
+}
+
+.btn-logout:hover {
+background: var(--danger);
+color: white;
+}
+
+/* بطاقات الإحصائيات */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.stat-card {
+background: var(--bg-white);
+padding: 20px;
+border-radius: 16px;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+border: 1px solid var(--border-color);
+text-align: center;
+}
+
+.stat-card.highlight {
+background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+color: white;
+border: none;
+}
+
+.stat-title {
+font-size: 14px;
+opacity: 0.85;
+margin-bottom: 8px;
+font-weight: 600;
+}
+
+.stat-value {
+font-size: 26px;
+font-weight: 800;
+}
+
+/* قسم الإعدادات وإضافة الأعضاء */
+.panel {
+background: var(--bg-white);
+padding: 25px;
+border-radius: 16px;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+border: 1px solid var(--border-color);
+margin-bottom: 25px;
+}
+
+.panel-title {
+font-size: 18px;
+font-weight: 700;
+color: var(--text-dark);
+margin-bottom: 18px;
+padding-bottom: 10px;
+border-bottom: 2px solid var(--light-green);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.settings-form {
+display: grid;
+grid-template-columns: 1.5fr 1.5fr auto;
+gap: 12px;
+align-items: end;
+}
+
+.inline-form {
+display: grid;
+grid-template-columns: 2fr 1.5fr 1fr;
+gap: 12px;
+}
+
+@media (max-width: 700px) {
+.inline-form, .settings-form {
+grid-template-columns: 1fr;
+}
+.navbar {
+flex-direction: column;
+gap: 10px;
+}
+}
+
+/* قائمة الأعضاء */
+.members-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.member-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 20px;
+background: var(--bg-gray);
+border-radius: 12px;
+border: 1px solid var(--border-color);
+transition: 0.2s;
+}
+
+.member-item:hover {
+border-color: var(--primary-green);
+background: var(--bg-white);
+}
+
+.member-details {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.member-order {
+width: 36px;
+height: 36px;
+background: var(--light-green);
+color: var(--dark-green);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 15px;
+}
+
+.member-name {
+font-weight: 700;
+font-size: 16px;
+}
+
+.member-month {
+font-size: 13px;
+color: var(--text-muted);
+}
+
+.member-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.status-badge {
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+border: none;
+}
+
+.status-paid {
+background: var(--light-green);
+color: var(--dark-green);
+}
+
+.status-unpaid {
+background: #fef3c7;
+color: #b45309;
+}
+
+.btn-delete {
+background: transparent;
+color: var(--danger);
+border: 1px solid #fecaca;
+padding: 6px 10px;
+border-radius: 8px;
+cursor: pointer;
+font-size: 13px;
+font-weight: 600;
+}
+
+.btn-delete:hover {
+background: var(--danger);
+color: white;
+}
+
+.empty-state {
+text-align: center;
+padding: 30px;
+color: var(--text-muted);
+}
+
+.alert {
+padding: 10px 15px;
+border-radius: 10px;
+margin-bottom: 15px;
+font-size: 14px;
+display: none;
+}
+
+.alert-error {
+background: #fee2e2;
+color: #b91c1c;
+border: 1px solid #fecaca;
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول / إنشاء حساب -->
+<div id="authSection" class="auth-container">
+<div class="auth-card">
+<div class="logo-circle">ج</div>
+<h1>جمعيتي</h1>
+<p id="authSubtitle">سجل دخولك لإدارة جمعيتك بكل سهولة وأمان</p>
+
+<div id="authAlert" class="alert alert-error"></div>
+
+<form id="authForm">
+<div class="form-group">
+<label for="emailInput">البريد الإلكتروني</label>
+<input type="email" id="emailInput" class="form-control" placeholder="example@email.com" required>
+</div>
+
+<div class="form-group">
+<label for="passwordInput">كلمة المرور</label>
+<input type="password" id="passwordInput" class="form-control" placeholder="••••••••" required minlength="4">
+</div>
+
+<button type="submit" id="authSubmitBtn" class="btn">تسجيل الدخول</button>
+</form>
+
+<div class="toggle-auth">
+<span id="toggleAuthText">ليس لديك حساب؟ أنشئ حساباً جديداً الآن</span>
+</div>
+</div>
+</div>
+
+<!-- واجهة التطبيق الرئيسية -->
+<div id="appSection" class="app-container">
+<nav class="navbar">
+<div class="navbar-brand">
+<div class="logo-circle" style="width: 42px; height: 42px; font-size: 20px; margin: 0;">ج</div>
+<h2>تطبيق جمعيتي</h2>
+</div>
+<div class="user-info">
+<span id="currentUserEmail" class="user-email"></span>
+<button id="logoutBtn" class="btn-logout">تسجيل الخروج</button>
+</div>
+</nav>
+
+<!-- الإحصائيات والحساب التلقائي -->
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-title">عدد الأعضاء (الأنفار)</div>
+<div id="totalMembersCount" class="stat-value" style="color: var(--primary-green);">0</div>
+</div>
+<div class="stat-card">
+<div class="stat-title">قيمة السهم الشهري للفرد</div>
+<div id="monthlyShareDisplay" class="stat-value">1,000 ج.م</div>
+</div>
+<div class="stat-card highlight">
+<div class="stat-title">إجمالي قبض الجمعية (الإجمالي)</div>
+<div id="totalPotAmount" class="stat-value">0 ج.م</div>
+</div>
+</div>
+
+<!-- تحديد قيمة السهم الشهري والعملة -->
+<div class="panel">
+<div class="panel-title">
+<span>إعدادات قيمة السهم والعملة</span>
+</div>
+<div class="settings-form">
+<div>
+<label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 5px;">قيمة السهم الشهري</label>
+<input type="number" id="shareAmountInput" class="form-control" placeholder="أدخل المبلغ (مثلاً 1000)" value="1000" min="1">
+</div>
+<div>
+<label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 5px;">اختر العملة</label>
+<select id="currencySelect" class="form-control">
+<optgroup label="العملات العربية">
+<option value="ج.م">جنيه مصري (ج.م)</option>
+<option value="ر.س">ريال سعودي (ر.س)</option>
+<option value="د.إ">درهم إماراتي (د.إ)</option>
+<option value="د.ك">دينار كويتي (د.ك)</option>
+<option value="ر.ق">ريال قطري (ر.ق)</option>
+<option value="د.ب">دينار بحريني (د.ب)</option>
+<option value="ر.ع">ريال عماني (ر.ع)</option>
+<option value="د.أ">دينار أردني (د.أ)</option>
+<option value="د.ع">دينار عراقي (د.ع)</option>
+<option value="ل.ل">ليرة لبنانية (ل.ل)</option>
+<option value="ل.س">ليرة سورية (ل.س)</option>
+<option value="ر.ي">ريال يمني (ر.ي)</option>
+<option value="ج.س">جنيه سوداني (ج.س)</option>
+<option value="د.ل">دينار ليبي (د.ل)</option>
+<option value="د.ت">دينار تونسي (د.ت)</option>
+<option value="د.ج">دينار جزائري (د.ج)</option>
+<option value="د.م">درهم مغربي (د.م)</option>
+<option value="أوقية">أوقية موريتانية (MRU)</option>
+<option value="ش.ص">شلن صومالي (SOS)</option>
+<option value="ف.ج">فرنك جيبوتي (DJF)</option>
+</optgroup>
+<optgroup label="العملات العالمية">
+<option value="$">دولار أمريكي ($)</option>
+<option value="€">يورو أوروبي (€)</option>
+<option value="£">جنيه إسترليني (£)</option>
+<option value="?">ليرة تركية (?)</option>
+<option value="C$">دولار كندي (C$)</option>
+<option value="A$">دولار أسترالي (A$)</option>
+<option value="CHF">فرنك سويسري (CHF)</option>
+<option value="¥">ين ياباني (¥)</option>
+<option value="CN¥">يوان صيني (CN¥)</option>
+<option value="?">روبية هندية (?)</option>
+<option value="?">روبل روسي (?)</option>
+<option value="R$">ريال برازيلي (R$)</option>
+<option value="?">وون كوري جنوبي (?)</option>
+</optgroup>
+</select>
+</div>
+<button id="updateSettingsBtn" class="btn" style="padding: 12px 25px; white-space: nowrap;">حفظ الإعدادات</button>
+</div>
+</div>
+
+<!-- إضافة عضو جديد -->
+<div class="panel">
+<div class="panel-title">
+<span>إضافة عضو جديد للجمعية</span>
+</div>
+<form id="addMemberForm" class="inline-form">
+<input type="text" id="memberNameInput" class="form-control" placeholder="اسم العضو (مثال: أحمد محمد)" required>
+<input type="text" id="memberMonthInput" class="form-control" placeholder="شهر القبض (مثال: شهر 1 / يناير)" required>
+<button type="submit" class="btn">+ إضافة عضو</button>
+</form>
+</div>
+
+<!-- قائمة الأعضاء -->
+<div class="panel">
+<div class="panel-title">
+<span>قائمة أعضاء الجمعية وترتيب القبض</span>
+<span id="paidCountBadge" style="font-size: 13px; color: var(--primary-green); background: var(--light-green); padding: 4px 12px; border-radius: 15px;">تم الدفع: 0</span>
+</div>
+<div id="membersListContainer" class="members-list">
+<!-- سيتم إضافة الأعضاء هنا تلقائياً -->
+</div>
+</div>
+</div>
+
+<script>
+let isLoginMode = true;
+let currentUser = JSON.parse(localStorage.getItem('gamiati_current_user')) || null;
+
+const authSection = document.getElementById('authSection');
+const appSection = document.getElementById('appSection');
+const authForm = document.getElementById('authForm');
+const emailInput = document.getElementById('emailInput');
+const passwordInput = document.getElementById('passwordInput');
+const authSubmitBtn = document.getElementById('authSubmitBtn');
+const toggleAuthText = document.getElementById('toggleAuthText');
+const authSubtitle = document.getElementById('authSubtitle');
+const authAlert = document.getElementById('authAlert');
+
+const currentUserEmail = document.getElementById('currentUserEmail');
+const logoutBtn = document.getElementById('logoutBtn');
+const shareAmountInput = document.getElementById('shareAmountInput');
+const currencySelect = document.getElementById('currencySelect');
+const updateSettingsBtn = document.getElementById('updateSettingsBtn');
+const addMemberForm = document.getElementById('addMemberForm');
+const memberNameInput = document.getElementById('memberNameInput');
+const memberMonthInput = document.getElementById('memberMonthInput');
+const membersListContainer = document.getElementById('membersListContainer');
+
+const totalMembersCount = document.getElementById('totalMembersCount');
+const monthlyShareDisplay = document.getElementById('monthlyShareDisplay');
+const totalPotAmount = document.getElementById('totalPotAmount');
+const paidCountBadge = document.getElementById('paidCountBadge');
+
+toggleAuthText.addEventListener('click', () => {
+isLoginMode = !isLoginMode;
+authAlert.style.display = 'none';
+if (isLoginMode) {
+authSubmitBtn.textContent = 'تسجيل الدخول';
+authSubtitle.textContent = 'سجل دخولك لإدارة جمعيتك بكل سهولة وأمان';
+toggleAuthText.textContent = 'ليس لديك حساب؟ أنشئ حساباً جديداً الآن';
+} else {
+authSubmitBtn.textContent = 'إنشاء حساب جديد';
+authSubtitle.textContent = 'أنشئ حسابك الآن وابدأ في تنظيم جمعيتك';
+toggleAuthText.textContent = 'لديك حساب بالفعل؟ سجل دخولك من هنا';
+}
+});
+
+authForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const email = emailInput.value.trim().toLowerCase();
+const password = passwordInput.value;
+let users = JSON.parse(localStorage.getItem('gamiati_users')) || {};
+
+if (isLoginMode) {
+if (users[email] && users[email].password === password) {
+if (users[email].blocked) {
+showAlert('تم إيقاف هذا الحساب من قبل إدارة التطبيق.');
+return;
+}
+loginSuccess(email);
+} else {
+showAlert('البريد الإلكتروني أو كلمة المرور غير صحيحة!');
+}
+} else {
+if (users[email]) {
+showAlert('هذا البريد الإلكتروني مسجل بالفعل!');
+} else {
+users[email] = {
+password: password,
+shareAmount: 1000,
+currency: 'ج.م',
+createdAt: new Date().toLocaleDateString('ar-EG'),
+blocked: false,
+members: []
+};
+localStorage.setItem('gamiati_users', JSON.stringify(users));
+loginSuccess(email);
+}
+}
+});
+
+function showAlert(msg) {
+authAlert.textContent = msg;
+authAlert.style.display = 'block';
+}
+
+function loginSuccess(email) {
+currentUser = email;
+localStorage.setItem('gamiati_current_user', JSON.stringify(email));
+authAlert.style.display = 'none';
+emailInput.value = '';
+passwordInput.value = '';
+renderApp();
+}
+
+logoutBtn.addEventListener('click', () => {
+currentUser = null;
+localStorage.removeItem('gamiati_current_user');
+renderApp();
+});
+
+function getUserData() {
+let users = JSON.parse(localStorage.getItem('gamiati_users')) || {};
+return users[currentUser] || { shareAmount: 1000, currency: 'ج.م', members: [] };
+}
+
+function saveUserData(data) {
+let users = JSON.parse(localStorage.getItem('gamiati_users')) || {};
+users[currentUser] = data;
+localStorage.setItem('gamiati_users', JSON.stringify(users));
+}
+
+// تحديث السعر والعملة
+updateSettingsBtn.addEventListener('click', () => {
+const newAmount = parseFloat(shareAmountInput.value);
+const selectedCurrency = currencySelect.value;
+if (isNaN(newAmount) || newAmount <= 0) {
+alert('يرجى إدخال مبلغ صحيح أكبر من الصفر');
+return;
+}
+let data = getUserData();
+data.shareAmount = newAmount;
+data.currency = selectedCurrency;
+saveUserData(data);
+updateDashboard();
+});
+
+addMemberForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const name = memberNameInput.value.trim();
+const month = memberMonthInput.value.trim();
+
+if (!name || !month) return;
+
+let data = getUserData();
+data.members.push({
+id: Date.now(),
+name: name,
+month: month,
+paid: false
+});
+saveUserData(data);
+
+memberNameInput.value = '';
+memberMonthInput.value = '';
+updateDashboard();
+});
+
+window.togglePaidStatus = function(id) {
+let data = getUserData();
+const member = data.members.find(m => m.id === id);
+if (member) {
+member.paid = !member.paid;
+saveUserData(data);
+updateDashboard();
+}
+};
+
+window.deleteMember = function(id) {
+let data = getUserData();
+data.members = data.members.filter(m => m.id !== id);
+saveUserData(data);
+updateDashboard();
+};
+
+function updateDashboard() {
+const data = getUserData();
+const count = data.members.length;
+const share = data.shareAmount;
+const currency = data.currency || 'ج.م';
+const total = count * share;
+
+shareAmountInput.value = share;
+currencySelect.value = currency;
+totalMembersCount.textContent = count;
+monthlyShareDisplay.textContent = `${share.toLocaleString('ar-EG')} ${currency}`;
+totalPotAmount.textContent = `${total.toLocaleString('ar-EG')} ${currency}`;
+
+const paidCount = data.members.filter(m => m.paid).length;
+paidCountBadge.textContent = `تم الدفع: ${paidCount} من ${count}`;
+
+membersListContainer.innerHTML = '';
+
+if (count === 0) {
+membersListContainer.innerHTML = `
+<div class="empty-state">
+لا يوجد أعضاء في الجمعية حالياً. أضف أول عضو من الأعلى!
+</div>
+`;
+return;
+}
+
+data.members.forEach((member, index) => {
+const item = document.createElement('div');
+item.className = 'member-item';
+item.innerHTML = `
+<div class="member-details">
+<div class="member-order">${index + 1}</div>
+<div>
+<div class="member-name">${member.name}</div>
+<div class="member-month">موعد القبض: ${member.month} | يستلم: <strong>${total.toLocaleString('ar-EG')} ${currency}</strong></div>
+</div>
+</div>
+<div class="member-actions">
+<button onclick="togglePaidStatus(${member.id})" class="status-badge ${member.paid ? 'status-paid' : 'status-unpaid'}">
+${member.paid ? '? دفع الشهر' : '? لم يدفع'}
+</button>
+<button onclick="deleteMember(${member.id})" class="btn-delete">حذف</button>
+</div>
+`;
+membersListContainer.appendChild(item);
+});
+}
+
+function renderApp() {
+if (currentUser) {
+const data = getUserData();
+if (data.blocked) {
+currentUser = null;
+localStorage.removeItem('gamiati_current_user');
+renderApp();
+return;
+}
+authSection.style.display = 'none';
+appSection.style.display = 'block';
+currentUserEmail.textContent = currentUser;
+updateDashboard();
+} else {
+authSection.style.display = 'flex';
+appSection.style.display = 'none';
+}
+}
+
+renderApp();
+</script>
+</body>
+</html>
