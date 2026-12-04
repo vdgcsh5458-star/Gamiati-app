@@ -1,0 +1,12 @@
+{
+  "background_color": "#1cb40d",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Gamiati app",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "gamiati",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "اداره الجمعيات الماليه بسهولة و أمان"
+}
